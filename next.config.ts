@@ -1,12 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  compress: true,
   experimental: {
     agentFeedback: true,
+    optimizePackageImports: ["lucide-react", "framer-motion", "recharts"],
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 3600,
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "res.cloudinary.com" },
+      { protocol: "https", hostname: "plus.unsplash.com" },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
