@@ -18,6 +18,10 @@ const transporter = hasRealSmtp
       port: SMTP_PORT,
       secure: SMTP_PORT === 465,
       auth: { user: SMTP_USER, pass: SMTP_PASS },
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 10000,
+      tls: { minVersion: "TLSv1.2" },
     })
   : null;
 
@@ -39,13 +43,22 @@ export async function sendEmail({
     return { mocked: true };
   }
 
-  return transporter.sendMail({
-    from: EMAIL_FROM,
-    to,
-    subject,
-    html,
-    text,
-  });
+  try {
+    return await transporter.sendMail({
+      from: EMAIL_FROM,
+      to,
+      subject,
+      html,
+      text,
+    });
+  } catch (err) {
+    console.error("[SMTP ERROR]", {
+      host: SMTP_HOST,
+      port: SMTP_PORT,
+      error: err instanceof Error ? err.message : String(err),
+    });
+    throw err;
+  }
 }
 
 export function renderOtpEmail(code: string, purposeLabel: string, expiryMinutes = 5) {

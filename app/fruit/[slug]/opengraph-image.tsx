@@ -27,6 +27,20 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     // fallback
   }
 
+  let safeImageSrc = "";
+  if (imageUrl) {
+    try {
+      const resp = await fetch(imageUrl, { signal: AbortSignal.timeout(3500) });
+      if (resp.ok) {
+        const buf = Buffer.from(await resp.arrayBuffer());
+        const mime = resp.headers.get("content-type") || "image/jpeg";
+        safeImageSrc = `data:${mime};base64,${buf.toString("base64")}`;
+      }
+    } catch {
+      safeImageSrc = "";
+    }
+  }
+
   return new ImageResponse(
     (
       <div
@@ -37,9 +51,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           background: "#F8F8F0",
         }}
       >
-        {imageUrl ? (
+        {safeImageSrc ? (
           <img
-            src={imageUrl}
+            src={safeImageSrc}
             width={580}
             height={630}
             alt={name}
