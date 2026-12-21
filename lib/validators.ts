@@ -1,13 +1,35 @@
 import { z } from "zod";
 
+const cleanName75 = (label: string, min = 2) =>
+  z
+    .string()
+    .refine((v) => !v.startsWith(" "), `${label} cannot start with a space`)
+    .refine((v) => v.trim().length >= min, `${label} must be at least ${min} characters`)
+    .refine((v) => v.length <= 75, `${label} must be at most 75 characters`)
+    .refine((v) => /^[a-zA-Z ]+$/.test(v), `${label} can only contain letters and spaces`);
+
+const cleanText75 = (label: string, min = 2) =>
+  z
+    .string()
+    .refine((v) => !v.startsWith(" "), `${label} cannot start with a space`)
+    .refine((v) => v.trim().length >= min, `${label} must be at least ${min} characters`)
+    .refine((v) => v.length <= 75, `${label} must be at most 75 characters`)
+    .refine((v) => /^[a-zA-Z0-9 ]+$/.test(v), `${label} cannot contain special characters`);
+
+const passwordRule = z
+  .string()
+  .min(8, "Password must be at least 8 characters")
+  .max(16, "Password must be at most 16 characters")
+  .refine((v) => !/\s/.test(v), "Password cannot contain spaces");
+
 export const registerSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters").max(80),
+  name: cleanName75("Name", 2),
   email: z.string().trim().toLowerCase().email("Invalid email address"),
-  password: z.string().min(8, "Password must be at least 8 characters").max(100),
+  password: passwordRule,
   phone: z
     .string()
     .trim()
-    .regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit Indian mobile number")
+    .regex(/^[6-9]\d{9}$/, "Phone number must be exactly 10 digits")
     .optional()
     .or(z.literal("")),
 });
@@ -29,7 +51,7 @@ export const forgotPasswordSchema = z.object({
 export const resetPasswordSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
   code: z.string().trim().regex(/^\d{6}$/, "OTP must be 6 digits"),
-  newPassword: z.string().min(8, "Password must be at least 8 characters").max(100),
+  newPassword: passwordRule,
 });
 
 export const adminLoginSchema = z.object({
@@ -77,12 +99,12 @@ export const productSchema = z.object({
 
 export const addressSchema = z.object({
   label: z.enum(["Home", "Work", "Other"]).default("Home"),
-  fullName: z.string().trim().min(2).max(80),
-  phone: z.string().trim().regex(/^[6-9]\d{9}$/, "Valid 10-digit Indian mobile required"),
-  line1: z.string().trim().min(3).max(200),
-  area: z.string().trim().min(2).max(120),
-  landmark: z.string().trim().max(120).optional(),
-  city: z.string().trim().min(2).max(80),
+  fullName: cleanName75("Full Name", 2),
+  phone: z.string().trim().regex(/^[6-9]\d{9}$/, "Phone number must be exactly 10 digits"),
+  line1: cleanText75("Address", 3),
+  area: cleanText75("Area", 2),
+  landmark: z.string().trim().max(75).optional(),
+  city: cleanText75("City", 2),
   pincode: z.string().trim().regex(/^\d{6}$/, "Valid 6-digit pincode required"),
   location: z.object({
     lat: z.number().min(-90).max(90),

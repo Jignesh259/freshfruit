@@ -34,20 +34,22 @@ export default function AccountPage() {
             </Link>
           </div>
         ) : (
-          <div className="rounded-3xl bg-white p-8 border border-[#245C3A]/10 space-y-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="h-14 w-14 rounded-2xl bg-[#245C3A] text-[#FFB020] flex items-center justify-center">
-                  <UserIcon className="w-7 h-7" />
+          <div className="rounded-3xl bg-white p-6 sm:p-8 border border-[#245C3A]/10 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 rounded-2xl bg-[#245C3A] text-[#FFB020] flex items-center justify-center">
+                  <UserIcon className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
-                <div>
-                  <h1 className="font-display text-2xl font-bold text-[#17281E]">{user.name}</h1>
-                  <p className="text-sm text-[#17281E]/65">{user.email}</p>
+                <div className="min-w-0">
+                  <h1 className="font-display text-xl sm:text-2xl font-bold text-[#17281E] truncate">
+                    {user.name}
+                  </h1>
+                  <p className="text-sm text-[#17281E]/65 truncate">{user.email}</p>
                 </div>
               </div>
               <button
                 onClick={handleLogout}
-                className="inline-flex items-center gap-2 rounded-full border border-[#D6336C]/30 px-4 py-2 text-xs font-semibold text-[#D6336C] hover:bg-[#D6336C]/10"
+                className="self-start sm:self-auto shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-full border border-[#D6336C]/30 px-4 py-2 text-xs font-semibold text-[#D6336C] hover:bg-[#D6336C]/10"
               >
                 <LogOut className="w-4 h-4" /> Sign Out
               </button>

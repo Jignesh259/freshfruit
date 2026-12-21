@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Leaf, Mail, Lock, User as UserIcon, Phone, ArrowRight } from "lucide-react";
 import { useStore } from "@/lib/store";
+import { sanitizeNameInput, sanitizePasswordInput, sanitizePhoneInput } from "@/lib/inputRules";
 
 type Mode = "login" | "register" | "verify_email" | "forgot" | "reset";
 
@@ -159,21 +160,24 @@ export default function CustomerAuthPage() {
                   <input
                     type="text"
                     required
+                    maxLength={75}
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={(e) => setName(sanitizeNameInput(e.target.value))}
                     placeholder="Aarav Patel"
                     className="w-full rounded-xl border border-[#245C3A]/15 bg-[#F8F8F0] pl-10 pr-4 py-2.5 text-sm"
                   />
                 </div>
               </div>
               <div>
-                <label className="text-xs font-semibold text-[#17281E]/70">Mobile (Optional)</label>
+                <label className="text-xs font-semibold text-[#17281E]/70">Mobile (Optional, 10 digits)</label>
                 <div className="relative mt-1">
                   <Phone className="w-4 h-4 text-[#245C3A]/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="tel"
+                    maxLength={10}
+                    inputMode="numeric"
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))}
                     placeholder="9876543210"
                     className="w-full rounded-xl border border-[#245C3A]/15 bg-[#F8F8F0] pl-10 pr-4 py-2.5 text-sm"
                   />
@@ -225,8 +229,9 @@ export default function CustomerAuthPage() {
                   type="password"
                   required
                   minLength={8}
+                  maxLength={16}
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => setPassword(sanitizePasswordInput(e.target.value))}
                   placeholder="••••••••"
                   className="w-full rounded-xl border border-[#245C3A]/15 bg-[#F8F8F0] pl-10 pr-4 py-2.5 text-sm"
                 />

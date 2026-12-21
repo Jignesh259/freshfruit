@@ -8,6 +8,7 @@ import { Navbar } from "@/components/store/Navbar";
 import { Footer } from "@/components/store/Footer";
 import { useStore } from "@/lib/store";
 import { formatINR } from "@/lib/utils";
+import { sanitizeNameInput, sanitizePhoneInput, sanitizeTextInput } from "@/lib/inputRules";
 
 interface DeliveryConfig {
   serviceCity: string;
@@ -258,28 +259,33 @@ export default function CheckoutPage() {
                   <div className="grid sm:grid-cols-2 gap-3">
                     <input
                       placeholder="Full Name"
+                      maxLength={75}
                       value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
+                      onChange={(e) => setFullName(sanitizeNameInput(e.target.value))}
                       className="rounded-xl border border-[#245C3A]/15 bg-[#F8F8F0] px-3.5 py-2.5 text-sm"
                     />
                     <input
                       placeholder="10-digit Mobile (e.g. 9876543210)"
+                      maxLength={10}
+                      inputMode="numeric"
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))}
                       className="rounded-xl border border-[#245C3A]/15 bg-[#F8F8F0] px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <input
                     placeholder="House / Flat / Street (Line 1)"
+                    maxLength={75}
                     value={line1}
-                    onChange={(e) => setLine1(e.target.value)}
+                    onChange={(e) => setLine1(sanitizeTextInput(e.target.value))}
                     className="w-full rounded-xl border border-[#245C3A]/15 bg-[#F8F8F0] px-3.5 py-2.5 text-sm"
                   />
                   <div className="grid sm:grid-cols-3 gap-3">
                     <input
                       placeholder="Area / Locality"
+                      maxLength={75}
                       value={area}
-                      onChange={(e) => setArea(e.target.value)}
+                      onChange={(e) => setArea(sanitizeTextInput(e.target.value))}
                       className="rounded-xl border border-[#245C3A]/15 bg-[#F8F8F0] px-3.5 py-2.5 text-sm"
                     />
                     <input
